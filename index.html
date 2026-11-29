@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d4a35">
+<title>मदरसा मैनेजमेंट</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#0e2e25;--mute:#5d746d;--line:#e0e9e5;--g:#0d4a35;--g2:#14803f;--gold:#e3b23c;--red:#c0392b;--redbg:#fde9e6;--okbg:#e3f4ea;--ok:#12803f;--sh:0 4px 12px -6px rgba(13,74,53,.35)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b1914;--card:#14291f;--ink:#e6f0ec;--mute:#9bb3ab;--line:#244036;--g:#0b3d2b;--g2:#46c07a;--red:#f08a78;--redbg:#3a1d18;--okbg:#17352a;--ok:#5fd09b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 "Hind",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.login{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--g) 0 42%,var(--bg) 42%)}
+.login .top{padding:calc(40px + env(safe-area-inset-top,0px)) 20px 10px;text-align:center;color:#fff}
+.login .top svg{width:76px;height:76px}
+.login h1{margin:8px 0 2px;font-size:26px}
+.login .top p{margin:0;opacity:.9}
+.box{background:var(--card);border-radius:22px;box-shadow:var(--sh);margin:18px 16px;padding:20px;max-width:440px;width:calc(100% - 32px);align-self:center;border:1px solid var(--line)}
+.box h2{margin:0 0 14px;font-size:19px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+.in{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:16px}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;padding:8px;color:var(--mute)}
+.btn{width:100%;margin-top:18px;background:linear-gradient(135deg,#17a06f,#0d6a45);color:#fff;border:0;border-radius:14px;padding:13px;font-weight:700;font-size:17px}
+.btn:disabled{opacity:.6}
+.err{background:var(--redbg);color:var(--red);border-radius:10px;padding:9px 12px;margin-top:12px;font-size:14px;font-weight:500}
+.hint{color:var(--mute);font-size:13px;text-align:center;margin:12px 0 0}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:96px}
+header{background:var(--g);color:#fff;position:relative;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 34px;display:flex;align-items:center;gap:10px;overflow:hidden}
+header .logo{width:46px;height:46px;flex:none}
+header .t{flex:1}header h1{margin:0;font-size:20px;line-height:1.1;font-weight:700}header small{font-size:13px;opacity:.9}
+header .av{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center}
+header .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:26px}
+.strip{margin:-18px 12px 0;position:relative;z-index:2;background:var(--card);border-radius:14px;box-shadow:var(--sh);display:flex;justify-content:space-between;gap:6px;padding:9px 12px;font-size:12.5px;font-weight:600;border:1px solid var(--line)}
+main{padding:12px}
+.prof{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--sh);margin-bottom:12px}
+.pic{width:62px;height:62px;border-radius:50%;background:linear-gradient(160deg,#cfe9dc,#9fd0b8);display:grid;place-items:center;color:var(--g);border:2px solid var(--gold);flex:none}
+.prof h2{margin:0;font-size:19px}.prof p{margin:0;color:var(--mute);font-size:14px}
+.row{display:grid;gap:10px;margin-bottom:12px;grid-template-columns:1fr 1fr}
+.st{border-radius:16px;padding:11px;color:#fff;box-shadow:var(--sh);min-height:78px}
+.st span{font-size:13px;opacity:.95;display:block}.st b{font-size:28px;line-height:1.2}
+.st.b{background:linear-gradient(135deg,#2a8dff,#1250c9)}.st.v{background:linear-gradient(135deg,#8b7cf0,#5a3fc2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:var(--sh);margin-bottom:12px}
+.card p{margin:0;color:var(--mute)}
+.sec{font-size:17px;font-weight:700;margin:6px 2px 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:96px;justify-content:center;text-align:center;font-weight:600;font-size:13.5px;line-height:1.15}
+.tile svg{width:34px;height:34px;fill:none;stroke:var(--ic);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.bn{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:var(--g);border-radius:22px 22px 0 0;display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:8}
+nav.bn button{flex:1;background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:18px;font-size:12.5px;font-weight:500}
+nav.bn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.bn button[aria-current=true]{background:#fff;color:var(--g);font-weight:700}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:520px;background:var(--card);border-radius:22px 22px 0 0;z-index:10;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));max-height:80vh;overflow:auto}
+.sheet h3{margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 15px;border-radius:10px;z-index:20;font-size:14px;max-width:90vw}
+.load{min-height:100vh;display:grid;place-items:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="load" id="load">लोड हो रहा है…</div>
+
+<section class="login" id="login" hidden>
+  <div class="top">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><path d="M20 46V34a12 12 0 0124 0v12z" fill="#0d6a45"/><path d="M32 13v8" stroke="#e3b23c" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="11" r="3" fill="#e3b23c"/><path d="M26 46V38a6 6 0 0112 0v8z" fill="#fff"/></svg>
+    <h1 id="mname">मदरसे का नाम</h1><p>लॉगिन करें</p>
+  </div>
+  <div class="box">
+    <h2>अपने खाते में जाएँ</h2>
+    <label for="u">यूज़र आईडी / एडमिशन नंबर</label>
+    <input class="in" id="u" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="text">
+    <label for="p">पासवर्ड</label>
+    <div class="pw"><input class="in" id="p" type="password" autocomplete="current-password"><button type="button" id="eye" aria-label="पासवर्ड दिखाएँ">दिखाएँ</button></div>
+    <div class="err" id="err" hidden></div>
+    <button class="btn" id="go">लॉगिन</button>
+    <p class="hint">यूज़र आईडी और पासवर्ड भूल जाएँ तो प्रिंसिपल से नया बनवाएँ।</p>
+  </div>
+</section>
+
+<div class="app" id="app" hidden>
+<header>
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><path d="M20 46V34a12 12 0 0124 0v12z" fill="#0d6a45"/><path d="M32 13v8" stroke="#e3b23c" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="11" r="3" fill="#e3b23c"/><path d="M26 46V38a6 6 0 0112 0v8z" fill="#fff"/></svg>
+  <div class="t"><h1 id="hn">मदरसे का नाम</h1><small id="hs"></small></div>
+  <div class="av"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></div>
+  <svg class="wave" viewBox="0 0 520 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C120 -4 300 30 520 6V26H0z" fill="var(--bg)"/><path d="M0 14C120 -4 300 30 520 6" fill="none" stroke="#e3b23c" stroke-width="3"/></svg>
+</header>
+<div class="strip"><b id="tm"></b><b id="dt"></b><b id="hj"></b></div>
+<main id="view"></main>
+<nav class="bn" id="bn" aria-label="मुख्य नेविगेशन"></nav>
+</div>
+<div id="layer"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,updatePassword} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,collection,getCountFromServer} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ===== सेटिंग: Firebase का कोड (अगर लॉगिन में "api-key" की गड़बड़ी आए तो यहाँ Firebase से कॉपी किया हुआ सही कोड डालिए) ===== */
+const firebaseConfig={
+  apiKey:"AIzaSyA-I9sGBRLtmpMI3sDVBmzG18zkhoo6oZk",
+  authDomain:"madarsa-app-38fd0.firebaseapp.com",
+  projectId:"madarsa-app-38fd0",
+  messagingSenderId:"906317333406",
+  appId:"1:906317333406:web:d212cf95e19ac240cacc8f"
+};
+const MADRASA_NAME="मदरसे का नाम"; /* यहाँ असली नाम लिखिए */
+const EMAIL_DOMAIN="@madrasa.app";
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s);
+document.querySelectorAll("#mname,#hn").forEach(e=>e.textContent=MADRASA_NAME);
+document.title=MADRASA_NAME;
+
+const I={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',dots:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',stu:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M15.500 14.500c3 0 5.500 1.500 5.500 5"/>',fee:'<circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M10 8c3 0 4 2 0 4l4 4"/>',adm:'<circle cx="10" cy="8" r="3.500"/><path d="M3 20c0-4 3-6 7-6M18 13v6M15 16h6"/>',tea:'<rect x="9" y="3" width="12" height="9" rx="1"/><circle cx="5" cy="7" r="2.500"/><path d="M1.500 19c0-3 1.500-5 3.500-5s3 1 3 2.500V19M12 15h6"/>',att:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M8.500 14l2.500 2.500 4.500-5"/>',res:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>',not:'<path d="M3 10v4l4 1 8 4V5L7 9z"/><path d="M18 9a4 4 0 010 6M7 15l1 5"/>',rep:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',cls:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.500V16c2.500 2 7.500 2 10 0v-4.500"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100"/>',pw:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',idc:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M13 10h5M13 14h4"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
+const tile=(k,n,c)=>`<button class="tile" style="--ic:${c}" data-n="${n}">${ic(k)}${n}</button>`;
+function toast(m){document.querySelector(".toast")?.remove();const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+
+/* ---------- लॉगिन ---------- */
+const errBox=m=>{const e=$("#err");e.textContent=m;e.hidden=!m};
+$("#eye").onclick=()=>{const p=$("#p"),s=p.type=="password";p.type=s?"text":"password";$("#eye").textContent=s?"छुपाएँ":"दिखाएँ"};
+async function login(){
+  errBox("");
+  const u=$("#u").value.trim().toLowerCase().replace(/\s+/g,""),p=$("#p").value;
+  if(!u||!p){errBox("यूज़र आईडी और पासवर्ड दोनों भरिए।");return}
+  const b=$("#go");b.disabled=true;b.textContent="जाँच हो रही है…";
+  try{await signInWithEmailAndPassword(auth,u+EMAIL_DOMAIN,p)}
+  catch(e){
+    const c=e.code||"";
+    errBox(c.includes("too-many")?"बहुत ज़्यादा कोशिशें हुईं। थोड़ी देर बाद फिर कोशिश कीजिए।":c.includes("network")?"इंटरनेट नहीं चल रहा। जाँचकर फिर कोशिश कीजिए।":c.includes("api-key")||c.includes("invalid-api")?"सेटअप में गड़बड़ी: Firebase का कोड ग़लत है।":c.includes("unauthorized-domain")?"यह वेबसाइट Firebase में अनुमति सूची में नहीं है।":"यूज़र आईडी या पासवर्ड ग़लत है।");
+    console.error(e);
+  }
+  b.disabled=false;b.textContent="लॉगिन";
+}
+$("#go").onclick=login;
+[$("#u"),$("#p")].forEach(i=>i.addEventListener("keydown",e=>{if(e.key=="Enter")login()}));
+
+/* ---------- डैशबोर्ड ---------- */
+let me=null;
+const ROLE={principal:"प्रिंसिपल",teacher:"टीचर",student:"तालिब"};
+const prof=(n,r)=>`<div class="prof"><div class="pic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></div><div><h2></h2><p>${r}</p></div></div>`;
+async function cnt(c){try{return (await getCountFromServer(collection(db,c))).data().count}catch(e){return "—"}}
+async function show(){
+  $("#load").hidden=true;$("#login").hidden=true;$("#app").hidden=false;
+  const role=me.role,rl=ROLE[role]||"उपयोगकर्ता";
+  $("#hs").textContent=rl;
+  $("#view").innerHTML=prof("",rl)+(role=="principal"?
+   `<div class="row"><div class="st b"><span>कुल तालिब</span><b id="n1">…</b></div><div class="st v"><span>कुल स्टाफ़</span><b id="n2">…</b></div></div>
+    <div class="card"><p>आज की हाज़िरी, फ़ीस और नए दाख़िले के आँकड़े तब दिखेंगे जब उनकी स्क्रीनें बन जाएँगी।</p></div>
+    <div class="sec">मुख्य काम</div><div class="grid">${tile("adm","नया दाख़िला","#14803f")}${tile("stu","तालिब","#2a6ee8")}${tile("tea","स्टाफ़ (टीचर)","#7a3fd0")}${tile("fee","फ़ीस","#e0a010")}${tile("att","हाज़िरी","#1e63d8")}${tile("res","रिज़ल्ट","#d93a3a")}${tile("not","नोटिस भेजें","#e0561f")}${tile("rep","रिपोर्ट","#0d8a7a")}${tile("cls","क्लासें","#6b4fd6")}</div>`
+   :`<div class="card"><p>आपका डैशबोर्ड अगले चरण में जुड़ेगा। आपका लॉगिन सही चल रहा है।</p></div>`);
+  document.querySelector(".prof h2").textContent=me.name||rl;
+  if(role=="principal"){cnt("Students").then(v=>$("#n1").textContent=v);cnt("Teachers").then(v=>$("#n2").textContent=v)}
+  $("#bn").innerHTML=`<button aria-current="true">${ic("home")}डैशबोर्ड</button><button data-more>${ic("dots")}और</button>`;
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-more]")){
+    const l=$("#layer");l.innerHTML=`<div class="scrim" id="sc"></div><div class="sheet" role="dialog" aria-label="और विकल्प"><h3>और विकल्प</h3><div class="grid">${tile("pw","पासवर्ड बदलें","#7a3fd0")}${tile("set","सेटिंग्स","#4d6a80")}${tile("out","लॉगआउट","#d93a3a")}</div></div>`;
+    $("#sc").onclick=()=>l.innerHTML="";return}
+  const t=e.target.closest(".tile");if(!t)return;
+  const n=t.dataset.n;
+  if(n=="लॉगआउट"){$("#layer").innerHTML="";signOut(auth);return}
+  if(n=="पासवर्ड बदलें"){
+    const v=prompt("नया पासवर्ड लिखिए (कम से कम 8 निशान):");
+    if(v===null)return;
+    if(v.length<8){toast("पासवर्ड कम से कम 8 निशान का हो।");return}
+    updatePassword(auth.currentUser,v).then(()=>{$("#layer").innerHTML="";toast("पासवर्ड बदल गया।")}).catch(x=>toast(x.code&&x.code.includes("recent")?"सुरक्षा के लिए लॉगआउट करके दोबारा लॉगिन कीजिए, फिर बदलिए।":"पासवर्ड नहीं बदल सका।"));return}
+  $("#layer").innerHTML="";toast("«"+n+"» की स्क्रीन अगले चरण में बनेगी");
+});
+onAuthStateChanged(auth,async u=>{
+  if(!u){me=null;$("#load").hidden=true;$("#app").hidden=true;$("#login").hidden=false;$("#p").value="";return}
+  try{
+    const s=await getDoc(doc(db,"Users",u.uid));
+    if(!s.exists()){await signOut(auth);errBox("इस खाते की भूमिका तय नहीं है। प्रिंसिपल से संपर्क कीजिए।");return}
+    me=s.data();show();
+  }catch(e){console.error(e);await signOut(auth);errBox("खाते की जानकारी नहीं मिली। इंटरनेट जाँचिए।")}
+});
+function clock(){const n=new Date();
+  $("#tm").textContent=n.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+  $("#dt").textContent=n.toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+  try{$("#hj").textContent=n.toLocaleDateString("en-u-ca-islamic-umalqura",{day:"2-digit",month:"short",year:"numeric"})}catch(x){}}
+clock();setInterval(clock,20000);
+</script>
+</body>
+</html>
