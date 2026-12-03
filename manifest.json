@@ -1,0 +1,16 @@
+{
+  "name": "Madrasa App",
+  "short_name": "Madrasa",
+  "description": "Madrasa management app for students, teachers and principal",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d4a35",
+  "theme_color": "#0d4a35",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
